@@ -71,11 +71,11 @@ export default function Navbar() {
             className="flex items-center gap-3 focus:outline-none group cursor-pointer"
             aria-label="Mayilraj R - Home"
           >
-            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black border border-white/20 group-hover:border-coral-500/60 transition-all duration-300 overflow-hidden shadow-[0_0_15px_rgba(0,0,0,0.6)] group-hover:shadow-[0_0_20px_rgba(255,90,78,0.35)] p-0.5 flex items-center justify-center">
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl border border-white/10 group-hover:border-coral-500/60 transition-all duration-300 overflow-hidden shadow-[0_0_15px_rgba(20,27,45,0.6)] group-hover:shadow-[0_0_20px_rgba(255,90,78,0.35)] flex items-center justify-center">
               <img 
-                src="/mr-logo.png" 
-                alt="Mayilraj R Logo" 
-                className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-300"
+                src="/logo-mark.svg"
+                alt="Mayilraj R monogram logo"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
             <span className="font-['Playfair_Display'] italic font-semibold text-lg sm:text-xl tracking-wide text-white group-hover:text-white/90 transition-colors">

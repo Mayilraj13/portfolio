@@ -11,8 +11,8 @@ export default function Footer() {
           
           {/* Brand */}
           <div className="text-center sm:text-left flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-black border border-white/15 overflow-hidden p-0.5 flex items-center justify-center shadow-inner">
-              <img src="/mr-logo.png" alt="Mayilraj R Logo" className="w-full h-full object-cover rounded-full" />
+            <div className="w-8 h-8 rounded-lg border border-white/10 overflow-hidden flex items-center justify-center shadow-inner">
+              <img src="/logo-mark.svg" alt="Mayilraj R monogram logo" className="w-full h-full object-cover" />
             </div>
             <div>
               <a 
