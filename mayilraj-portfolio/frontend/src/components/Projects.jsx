@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useId, useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { projects } from '../data/portfolioData'
 
@@ -19,22 +19,9 @@ function categorizeProject(p) {
   return cats
 }
 
-function DetailRow({ icon, label, text }) {
-  return (
-    <div className="flex gap-2.5 text-left">
-      <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-coral-50 text-coral-600 rounded-md mt-0.5 border border-coral-200/70">
-        <i className={`ri-${icon} text-xs`} />
-      </div>
-      <div>
-        <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider font-['Plus_Jakarta_Sans']">{label}</span>
-        <p className="text-xs text-neutral-700 mt-0.5 leading-relaxed">{text}</p>
-      </div>
-    </div>
-  )
-}
-
 function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false)
+  const detailsId = useId()
 
   return (
     <motion.div
@@ -43,10 +30,9 @@ function ProjectCard({ project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3 }}
-      className="group rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-coral-300 overflow-hidden transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] flex flex-col"
+      className="group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-coral-300 overflow-hidden transition-all duration-300 hover:shadow-[0_10px_24px_rgba(20,27,45,0.08)] flex flex-col"
     >
-      {/* Media Banner - Show pictures in full without clipping */}
-      <div className="relative w-full aspect-[16/10] bg-white overflow-hidden border-b border-neutral-200 flex items-center justify-center p-2.5">
+      <div className="relative w-full aspect-[16/9] bg-[#f4f1ea] overflow-hidden border-b border-neutral-200 flex items-center justify-center p-2">
         <img
           src={project.image}
           alt={project.title}
@@ -58,108 +44,92 @@ function ProjectCard({ project }) {
             }
           }}
         />
-
-        {/* GitHub Quick Link in Image Top Right */}
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub Repository"
-            className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/90 hover:bg-coral-600 text-neutral-700 hover:text-white border border-neutral-200 backdrop-blur-md flex items-center justify-center transition-colors shadow-sm"
-          >
-            <i className="ri-github-fill text-base" />
-          </a>
-        )}
       </div>
 
-      {/* Content Container */}
-      <div className="p-3 sm:p-5 flex flex-col flex-1">
-        {/* Title */}
-        <h3 className="text-sm sm:text-lg font-bold text-neutral-900 mb-1.5 leading-snug font-['Plus_Jakarta_Sans'] group-hover:text-coral-600 transition-colors">
-          {project.title}
-        </h3>
-
-        {/* Summary */}
-        <p className="text-[11px] sm:text-sm text-neutral-600 mb-3 leading-relaxed line-clamp-2">
-          {project.summary || project.description}
-        </p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1 mb-4">
-          {project.tags?.map((t) => (
-            <span
-              key={t}
-              className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-neutral-700 border border-neutral-200"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        {/* Key Features */}
-        {project.features && (
-          <div className="mb-4 pt-3 border-t border-neutral-200">
-            <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5 font-['Plus_Jakarta_Sans']">
-              Key Capabilities
-            </p>
-            <ul className="space-y-1">
-              {project.features.slice(0, 2).map((f, i) => (
-                <li key={i} className="flex items-start gap-1.5 text-xs text-neutral-700">
-                  <i className="ri-check-line text-coral-600 mt-0.5 flex-shrink-0" />
-                  <span className="line-clamp-1">{f}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Expandable Engineering Details */}
-        {(project.why || project.problem || project.challenge) && (
-          <div className="mb-4">
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-coral-600 hover:text-coral-700 transition-colors cursor-pointer py-0.5 font-['Plus_Jakarta_Sans']"
-            >
-              <i className={`ri-${expanded ? 'subtract' : 'add'}-circle-line text-sm`} />
-              <span>{expanded ? 'Hide Details' : 'View Engineering Notes'}</span>
-              <i className={`ri-arrow-${expanded ? 'up' : 'down'}-s-line text-xs`} />
-            </button>
-
-            <AnimatePresence>
-              {expanded && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="bg-white rounded-xl p-3.5 mt-2 space-y-2.5 border border-neutral-200 overflow-hidden"
-                >
-                  {project.why && <DetailRow icon="question-line" label="Why I Built It" text={project.why} />}
-                  {project.problem && <DetailRow icon="error-warning-line" label="Problem Solved" text={project.problem} />}
-                  {project.challenge && <DetailRow icon="flashlight-line" label="Engineering Hurdle" text={project.challenge} />}
-                  {project.learned && <DetailRow icon="lightbulb-line" label="Key Takeaway" text={project.learned} />}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-
-        {/* Footer Actions */}
-        <div className="mt-auto pt-3 border-t border-neutral-200 flex items-center justify-between">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-coral-600 text-white transition-all cursor-pointer font-['Plus_Jakarta_Sans']"
+      <div className="p-2.5 sm:p-4">
+        <div className="flex flex-col items-start gap-2">
+          <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug line-clamp-2 font-['Plus_Jakarta_Sans'] group-hover:text-coral-600 transition-colors">
+            {project.title}
+          </h3>
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            aria-label={`${expanded ? 'Hide' : 'View'} details for ${project.title}`}
+            className="flex w-full min-w-0 items-center gap-2 py-1 text-left font-['Plus_Jakarta_Sans'] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-600"
           >
-            <i className="ri-github-fill text-sm" />
-            <span>Code</span>
-          </a>
-
-          <span className="text-[10px] text-neutral-500 font-mono">
-            {project.tags?.[0] || 'Software'}
-          </span>
+            <span className="min-w-0 flex-1 truncate text-xs sm:text-sm font-medium text-coral-700 group-hover:text-coral-800">
+              {project.hook}
+            </span>
+            <span className="flex shrink-0 items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              <span>{expanded ? 'Hide' : 'View'}</span>
+              <i className={`ri-arrow-${expanded ? 'up' : 'right'}-s-line`} aria-hidden="true" />
+            </span>
+          </button>
         </div>
+
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              id={detailsId}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="mt-3 space-y-3 overflow-hidden border-t border-neutral-200 pt-3"
+            >
+              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                {project.summary || project.description}
+              </p>
+
+              {project.tags?.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tags.slice(0, 4).map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-medium bg-white text-neutral-700 border border-neutral-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {project.features?.length > 0 && (
+                <div>
+                  <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5 font-['Plus_Jakarta_Sans']">
+                    Highlights
+                  </p>
+                  <ul className="space-y-1.5">
+                    {project.features.slice(0, 2).map((feature) => (
+                      <li key={feature} className="flex items-start gap-1.5 text-xs text-neutral-700">
+                        <i className="ri-check-line text-coral-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.github && (
+                <div className="flex items-center justify-between gap-3">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-coral-600 text-white transition-colors cursor-pointer font-['Plus_Jakarta_Sans']"
+                  >
+                    <i className="ri-github-fill text-sm" aria-hidden="true" />
+                    <span>Code</span>
+                  </a>
+                  <span className="text-[10px] text-neutral-500 font-mono">
+                    {project.tags?.[0] || 'Software'}
+                  </span>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   )
@@ -197,7 +167,7 @@ export default function Projects() {
                   onClick={() => setSelectedFilter(cat)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer select-none font-['Plus_Jakarta_Sans'] ${
                     isActive
-                      ? 'bg-coral-600 text-white shadow-[0_6px_18px_rgba(79,70,229,0.28)] border border-coral-600'
+                      ? 'bg-coral-600 text-white shadow-[0_6px_18px_rgba(237,77,66,0.28)] border border-coral-600'
                       : 'bg-neutral-100 text-neutral-600 hover:text-neutral-900 border border-neutral-200 hover:border-neutral-300'
                   }`}
                 >
@@ -209,7 +179,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Responsive Grid (2 columns on mobile, 3 on desktop) */}
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 max-w-6xl mx-auto">
           {filteredProjects.map((p) => (
             <ProjectCard
               key={p.title}

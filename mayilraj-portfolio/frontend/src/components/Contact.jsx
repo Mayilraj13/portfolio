@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { personalInfo } from '../data/portfolioData'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'https://mayilraj-portfolio-backend.onrender.com'
 
@@ -204,52 +203,6 @@ export default function Contact() {
                 )}
               </AnimatePresence>
             </form>
-          </div>
-
-          {/* Compact Direct Links & Resume Row */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm text-neutral-600">
-            <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
-            >
-              <i className="ri-mail-line text-coral-600" />
-              <span>{personalInfo.email}</span>
-            </a>
-            <a
-              href={`tel:${personalInfo.phone}`}
-              className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
-            >
-              <i className="ri-phone-line text-coral-600" />
-              <span>{personalInfo.phone}</span>
-            </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
-            >
-              <i className="ri-linkedin-fill text-coral-600" />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
-            >
-              <i className="ri-github-fill text-coral-600" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={personalInfo.resume}
-              download
-              className="inline-flex items-center gap-1.5 text-coral-600 hover:text-coral-700 font-medium transition-colors"
-            >
-              <i className="ri-download-2-line" />
-              <span>Resume</span>
-            </a>
           </div>
 
         </div>
