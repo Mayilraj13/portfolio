@@ -12,7 +12,7 @@ const getCompanyInitials = (name) => {
 }
 
 const colorGlowMap = {
-  purple: 'from-purple-50 via-indigo-50/60 to-neutral-50',
+  purple: 'from-coral-50 via-coral-50/60 to-neutral-50',
   green: 'from-emerald-50 via-teal-50/60 to-neutral-50',
   orange: 'from-amber-50 via-orange-50/60 to-neutral-50',
 }
@@ -37,7 +37,7 @@ export default function Experience() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 mb-4 tracking-tight font-['Plus_Jakarta_Sans']">
             Professional Experience
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto rounded-full mb-4" />
+          <div className="w-20 h-1 bg-gradient-to-r from-coral-600 to-coral-600 mx-auto rounded-full mb-4" />
           <p className="text-sm sm:text-base text-neutral-600 max-w-xl mx-auto">
             Practical industry contributions across machine learning engineering, full-stack development, and embedded firmware.
           </p>
@@ -60,10 +60,10 @@ export default function Experience() {
                 >
                   {/* Top Metadata Bar */}
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-indigo-700 border border-neutral-200">
+                    <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-coral-700 border border-neutral-200">
                       0{activeIndex + 1} / 0{experience.length}
                     </span>
-                    <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-coral-50 text-coral-700 border border-coral-200">
                       {current.type}
                     </span>
                   </div>
@@ -78,7 +78,7 @@ export default function Experience() {
                           className="w-full h-full object-contain"
                         />
                       ) : (
-                        <span className="text-3xl sm:text-4xl font-extrabold text-indigo-600 font-['Plus_Jakarta_Sans']">
+                        <span className="text-3xl sm:text-4xl font-extrabold text-coral-600 font-['Plus_Jakarta_Sans']">
                           {getCompanyInitials(current.company)}
                         </span>
                       )}
@@ -128,7 +128,7 @@ export default function Experience() {
                     title={`${item.company} — ${item.role}`}
                     className={`group relative aspect-square rounded-2xl p-2 flex flex-col items-center justify-center border transition-all cursor-pointer overflow-hidden ${
                       isSelected
-                        ? 'bg-white border-indigo-600 ring-2 ring-indigo-500/30 scale-[1.03] shadow-sm'
+                        ? 'bg-white border-coral-600 ring-2 ring-coral-500/30 scale-[1.03] shadow-sm'
                         : 'bg-neutral-50 border-neutral-200 hover:border-neutral-300 opacity-75 hover:opacity-100'
                     }`}
                   >
@@ -139,7 +139,7 @@ export default function Experience() {
                         className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
                       />
                     ) : (
-                      <span className="text-xs sm:text-sm font-bold text-indigo-600 font-['Plus_Jakarta_Sans']">
+                      <span className="text-xs sm:text-sm font-bold text-coral-600 font-['Plus_Jakarta_Sans']">
                         {getCompanyInitials(item.company)}
                       </span>
                     )}
@@ -167,17 +167,17 @@ export default function Experience() {
                     <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-900 font-['Plus_Jakarta_Sans']">
                       {current.role}
                     </h3>
-                    <p className="text-sm sm:text-base font-semibold text-indigo-600 mt-1">
+                    <p className="text-sm sm:text-base font-semibold text-coral-600 mt-1">
                       {current.company}
                     </p>
                   </div>
                   <div className="text-xs text-neutral-600 flex flex-col sm:items-end gap-1">
                     <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-neutral-200">
-                      <i className="ri-calendar-event-line text-indigo-600" />
+                      <i className="ri-calendar-event-line text-coral-600" />
                       {current.period}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <i className="ri-map-pin-2-line text-indigo-600" />
+                      <i className="ri-map-pin-2-line text-coral-600" />
                       {current.location}
                     </span>
                   </div>
@@ -202,11 +202,11 @@ export default function Experience() {
                 {/* Expand Toggle (>) */}
                 <button
                   onClick={() => setIsExpanded((prev) => !prev)}
-                  className="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer font-['Plus_Jakarta_Sans']"
+                  className="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-coral-600 hover:text-coral-700 transition-colors cursor-pointer font-['Plus_Jakarta_Sans']"
                 >
                   <span
                     className={`w-6 h-6 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-sm transition-transform duration-200 ${
-                      isExpanded ? 'rotate-90 bg-indigo-50 border-indigo-200' : ''
+                      isExpanded ? 'rotate-90 bg-coral-50 border-coral-200' : ''
                     }`}
                   >
                     &gt;
@@ -226,14 +226,14 @@ export default function Experience() {
                     >
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-5 pt-5 border-t border-neutral-200">
                         <div>
-                          <h4 className="text-xs uppercase tracking-wider font-bold text-indigo-600 mb-3 flex items-center gap-1.5 font-['Plus_Jakarta_Sans']">
+                          <h4 className="text-xs uppercase tracking-wider font-bold text-coral-600 mb-3 flex items-center gap-1.5 font-['Plus_Jakarta_Sans']">
                             <i className="ri-list-check text-sm" />
                             Core Responsibilities
                           </h4>
                           <ul className="space-y-2">
                             {current.responsibilities.map((resp, ri) => (
                               <li key={ri} className="flex items-start text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                                <span className="text-indigo-600 mr-2 font-bold">•</span>
+                                <span className="text-coral-600 mr-2 font-bold">•</span>
                                 <span>{resp}</span>
                               </li>
                             ))}

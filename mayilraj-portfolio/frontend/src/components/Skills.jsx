@@ -36,9 +36,9 @@ const logoMap = {
 const sectionAccent = {
   Frontend:                'border-cyan-500 text-cyan-400',
   Backend:                 'border-emerald-500 text-emerald-400',
-  Databases:               'border-indigo-500 text-indigo-400',
+  Databases:               'border-coral-500 text-coral-400',
   'Programming Languages': 'border-amber-500 text-amber-400',
-  'Cloud & DevOps':        'border-purple-500 text-purple-400',
+  'Cloud & DevOps':        'border-coral-500 text-coral-400',
   Tools:                   'border-gray-500 text-gray-400',
 }
 
@@ -57,20 +57,20 @@ function SkillIcon({ item, size = 'lg' }) {
       />
     )
   }
-  return <i className={`ri-${item.icon} text-xl text-indigo-400`} />
+  return <i className={`ri-${item.icon} text-xl text-coral-400`} />
 }
 
 function SkillCard({ item }) {
   return (
     <motion.div 
       whileHover={{ y: -3, scale: 1.02 }}
-      className="bg-[#12121c] rounded-2xl p-3 sm:p-4 border border-white/10 hover:border-indigo-500/50 transition-all duration-300 hover:shadow-[0_8px_24px_rgba(99,102,241,0.15)] flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-3.5 group cursor-default"
+      className="bg-[#1b2745] rounded-2xl p-3 sm:p-4 border border-white/10 hover:border-coral-500/50 transition-all duration-300 hover:shadow-[0_8px_24px_rgba(255,90,78,0.15)] flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-3.5 group cursor-default"
     >
-      <div className="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center rounded-xl bg-[#1a1a28] border border-white/[0.08] group-hover:border-indigo-500/30 transition-colors p-2">
+      <div className="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center rounded-xl bg-[#202d4d] border border-white/[0.08] group-hover:border-coral-500/30 transition-colors p-2">
         <SkillIcon item={item} size="lg" />
       </div>
       <div className="min-w-0">
-        <h4 className="text-xs sm:text-base font-bold text-white group-hover:text-indigo-300 transition-colors leading-tight font-['Plus_Jakarta_Sans']">
+        <h4 className="text-xs sm:text-base font-bold text-white group-hover:text-coral-300 transition-colors leading-tight font-['Plus_Jakarta_Sans']">
           {item.name}
         </h4>
         {item.sub && <p className="hidden sm:block text-xs text-gray-400 mt-0.5 truncate">{item.sub}</p>}
@@ -83,9 +83,9 @@ function ToolCard({ item }) {
   return (
     <motion.div 
       whileHover={{ y: -3, scale: 1.05 }}
-      className="bg-[#12121c] rounded-2xl p-3 sm:p-4 border border-white/10 hover:border-indigo-500/50 transition-all duration-300 hover:shadow-[0_6px_20px_rgba(99,102,241,0.15)] flex flex-col items-center gap-2 text-center group cursor-default"
+      className="bg-[#1b2745] rounded-2xl p-3 sm:p-4 border border-white/10 hover:border-coral-500/50 transition-all duration-300 hover:shadow-[0_6px_20px_rgba(255,90,78,0.15)] flex flex-col items-center gap-2 text-center group cursor-default"
     >
-      <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#1a1a28] border border-white/[0.08] group-hover:border-indigo-500/30 transition-colors p-2">
+      <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#202d4d] border border-white/[0.08] group-hover:border-coral-500/30 transition-colors p-2">
         <SkillIcon item={item} size="sm" />
       </div>
       <span className="text-xs font-semibold text-gray-300 group-hover:text-white transition-colors leading-tight font-['Plus_Jakarta_Sans']">
@@ -97,14 +97,14 @@ function ToolCard({ item }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#0a0a0f] relative overflow-hidden scroll-mt-20">
+    <section id="skills" className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#141b2d] relative overflow-hidden scroll-mt-20">
       {/* Interactive WebGL Particles Background */}
       <div className="absolute inset-0 pointer-events-none">
         <Particles
           particleCount={220}
           particleSpread={10}
           speed={0.12}
-          particleColors={['#ffffff', '#818cf8', '#a5b4fc']}
+          particleColors={['#ffffff', '#ff766b', '#ffc3bc']}
           moveParticlesOnHover
           particleHoverFactor={1}
           particleBaseSize={90}
@@ -121,7 +121,7 @@ export default function Skills() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight font-['Plus_Jakarta_Sans']">
             Skills &amp; Technologies
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full mb-4" />
+          <div className="w-20 h-1 bg-gradient-to-r from-coral-500 to-coral-500 mx-auto rounded-full mb-4" />
           <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto">
             Tools, languages, and frameworks leveraged across frontend, backend, AI models, and IoT prototypes.
           </p>
@@ -130,7 +130,7 @@ export default function Skills() {
         {/* Skill Groups */}
         <div className="max-w-6xl mx-auto space-y-12">
           {skills.categories.map((cat) => {
-            const accentClass = sectionAccent[cat.title] || 'border-indigo-500 text-indigo-400'
+            const accentClass = sectionAccent[cat.title] || 'border-coral-500 text-coral-400'
             return (
               <div key={cat.title}>
                 {/* Group Header */}

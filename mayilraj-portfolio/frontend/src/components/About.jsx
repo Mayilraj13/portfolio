@@ -9,9 +9,9 @@ const numberedValues = [
       <>
         Software Engineering student specializing in full-stack development and applied AI, with{' '}
         <span className="font-semibold text-neutral-900">3 industry internships</span> at{' '}
-        <span className="font-semibold text-indigo-600">Ibee Analytics</span> (SDE Intern),{' '}
-        <span className="font-semibold text-indigo-600">Hapus Infotech</span> (Web Developer Intern), and{' '}
-        <span className="font-semibold text-indigo-600">Biglearn</span> (IoT Intern).
+        <span className="font-semibold text-coral-600">Ibee Analytics</span> (SDE Intern),{' '}
+        <span className="font-semibold text-coral-600">Hapus Infotech</span> (Web Developer Intern), and{' '}
+        <span className="font-semibold text-coral-600">Biglearn</span> (IoT Intern).
       </>
     ),
   },
@@ -41,7 +41,7 @@ const numberedValues = [
     summary: (
       <>
         Seeking a <span className="font-semibold text-neutral-900">Software Developer</span> or{' '}
-        <span className="font-semibold text-indigo-600">AI Full-Stack Engineer</span> role to architect high-impact software, collaborate with forward-thinking teams, and ship reliable systems from day one.
+        <span className="font-semibold text-coral-600">AI Full-Stack Engineer</span> role to architect high-impact software, collaborate with forward-thinking teams, and ship reliable systems from day one.
       </>
     ),
   },
@@ -67,7 +67,7 @@ export default function About() {
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="lg:col-span-5 lg:sticky lg:top-24"
             >
-              <span className="inline-block text-xs uppercase tracking-[0.2em] text-indigo-600 font-bold mb-4 font-['Plus_Jakarta_Sans']">
+              <span className="inline-block text-xs uppercase tracking-[0.2em] text-coral-600 font-bold mb-4 font-['Plus_Jakarta_Sans']">
                 About Me
               </span>
 
@@ -122,11 +122,11 @@ export default function About() {
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   className="py-5 sm:py-6 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start group"
                 >
-                  <span className="text-sm font-mono font-semibold text-indigo-600 bg-indigo-50 border border-indigo-200/70 px-3 py-1 rounded-full shrink-0">
+                  <span className="text-sm font-mono font-semibold text-coral-600 bg-coral-50 border border-coral-200/70 px-3 py-1 rounded-full shrink-0">
                     {item.number}
                   </span>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-neutral-900 mb-2 font-['Plus_Jakarta_Sans'] group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-bold text-neutral-900 mb-2 font-['Plus_Jakarta_Sans'] group-hover:text-coral-600 transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
@@ -151,7 +151,7 @@ export default function About() {
                 <span>🏆</span>
                 <span>Indian Patent Published • Govt. of India</span>
               </div>
-              <span className="text-xs text-indigo-700 font-mono bg-indigo-50 px-3 py-1 rounded-md border border-indigo-200">
+              <span className="text-xs text-coral-700 font-mono bg-coral-50 px-3 py-1 rounded-md border border-coral-200">
                 App No: {patent.applicationNumber}
               </span>
             </div>
@@ -194,7 +194,7 @@ export default function About() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-neutral-200 text-xs sm:text-sm">
               <div className="flex items-center gap-2 text-neutral-600">
-                <i className="ri-team-line text-indigo-600 text-base" />
+                <i className="ri-team-line text-coral-600 text-base" />
                 <span>
                   <strong className="text-neutral-900 font-semibold">Inventors:</strong> Dr. R. Jayamala,{' '}
                   <span className="text-amber-700 font-bold underline underline-offset-2">Mayilraj R</span>, Aishwarya K. S
@@ -204,7 +204,7 @@ export default function About() {
                 {['Iris Biometrics', 'AI Threat Intelligence', 'Blockchain Security'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-medium font-['Plus_Jakarta_Sans']"
+                    className="px-2.5 py-0.5 rounded-full bg-coral-50 text-coral-700 border border-coral-200 text-[11px] font-medium font-['Plus_Jakarta_Sans']"
                   >
                     {tag}
                   </span>

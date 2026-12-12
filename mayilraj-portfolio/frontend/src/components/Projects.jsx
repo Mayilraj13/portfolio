@@ -22,7 +22,7 @@ function categorizeProject(p) {
 function DetailRow({ icon, label, text }) {
   return (
     <div className="flex gap-2.5 text-left">
-      <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-indigo-50 text-indigo-600 rounded-md mt-0.5 border border-indigo-200/70">
+      <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center bg-coral-50 text-coral-600 rounded-md mt-0.5 border border-coral-200/70">
         <i className={`ri-${icon} text-xs`} />
       </div>
       <div>
@@ -43,7 +43,7 @@ function ProjectCard({ project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3 }}
-      className="group rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-indigo-300 overflow-hidden transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] flex flex-col"
+      className="group rounded-2xl bg-neutral-50 border border-neutral-200 hover:border-coral-300 overflow-hidden transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] flex flex-col"
     >
       {/* Media Banner - Show pictures in full without clipping */}
       <div className="relative w-full aspect-[16/10] bg-white overflow-hidden border-b border-neutral-200 flex items-center justify-center p-2.5">
@@ -66,7 +66,7 @@ function ProjectCard({ project }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Repository"
-            className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/90 hover:bg-indigo-600 text-neutral-700 hover:text-white border border-neutral-200 backdrop-blur-md flex items-center justify-center transition-colors shadow-sm"
+            className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/90 hover:bg-coral-600 text-neutral-700 hover:text-white border border-neutral-200 backdrop-blur-md flex items-center justify-center transition-colors shadow-sm"
           >
             <i className="ri-github-fill text-base" />
           </a>
@@ -76,7 +76,7 @@ function ProjectCard({ project }) {
       {/* Content Container */}
       <div className="p-3 sm:p-5 flex flex-col flex-1">
         {/* Title */}
-        <h3 className="text-sm sm:text-lg font-bold text-neutral-900 mb-1.5 leading-snug font-['Plus_Jakarta_Sans'] group-hover:text-indigo-600 transition-colors">
+        <h3 className="text-sm sm:text-lg font-bold text-neutral-900 mb-1.5 leading-snug font-['Plus_Jakarta_Sans'] group-hover:text-coral-600 transition-colors">
           {project.title}
         </h3>
 
@@ -106,7 +106,7 @@ function ProjectCard({ project }) {
             <ul className="space-y-1">
               {project.features.slice(0, 2).map((f, i) => (
                 <li key={i} className="flex items-start gap-1.5 text-xs text-neutral-700">
-                  <i className="ri-check-line text-indigo-600 mt-0.5 flex-shrink-0" />
+                  <i className="ri-check-line text-coral-600 mt-0.5 flex-shrink-0" />
                   <span className="line-clamp-1">{f}</span>
                 </li>
               ))}
@@ -119,7 +119,7 @@ function ProjectCard({ project }) {
           <div className="mb-4">
             <button
               onClick={() => setExpanded(!expanded)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer py-0.5 font-['Plus_Jakarta_Sans']"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-coral-600 hover:text-coral-700 transition-colors cursor-pointer py-0.5 font-['Plus_Jakarta_Sans']"
             >
               <i className={`ri-${expanded ? 'subtract' : 'add'}-circle-line text-sm`} />
               <span>{expanded ? 'Hide Details' : 'View Engineering Notes'}</span>
@@ -150,7 +150,7 @@ function ProjectCard({ project }) {
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-indigo-600 text-white transition-all cursor-pointer font-['Plus_Jakarta_Sans']"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-coral-600 text-white transition-all cursor-pointer font-['Plus_Jakarta_Sans']"
           >
             <i className="ri-github-fill text-sm" />
             <span>Code</span>
@@ -182,7 +182,7 @@ export default function Projects() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 mb-4 tracking-tight font-['Plus_Jakarta_Sans']">
             Engineered Projects
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto rounded-full mb-4" />
+          <div className="w-20 h-1 bg-gradient-to-r from-coral-600 to-coral-600 mx-auto rounded-full mb-4" />
           <p className="text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto">
             Production-grade full-stack architectures, real-time AI pipelines, and embedded control systems.
           </p>
@@ -197,7 +197,7 @@ export default function Projects() {
                   onClick={() => setSelectedFilter(cat)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer select-none font-['Plus_Jakarta_Sans'] ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-[0_6px_18px_rgba(79,70,229,0.28)] border border-indigo-600'
+                      ? 'bg-coral-600 text-white shadow-[0_6px_18px_rgba(79,70,229,0.28)] border border-coral-600'
                       : 'bg-neutral-100 text-neutral-600 hover:text-neutral-900 border border-neutral-200 hover:border-neutral-300'
                   }`}
                 >

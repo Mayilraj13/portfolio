@@ -5,9 +5,9 @@ const colorMap = {
   green:  { text: 'text-emerald-400', iconBg: 'bg-emerald-500/10 border-emerald-500/20', badge: 'bg-emerald-950/40 text-emerald-300 border-emerald-500/20' },
   blue:   { text: 'text-cyan-400',    iconBg: 'bg-cyan-500/10 border-cyan-500/20',    badge: 'bg-cyan-950/40 text-cyan-300 border-cyan-500/20' },
   yellow: { text: 'text-amber-400',   iconBg: 'bg-amber-500/10 border-amber-500/20',  badge: 'bg-amber-950/40 text-amber-300 border-amber-500/20' },
-  purple: { text: 'text-purple-400',  iconBg: 'bg-purple-500/10 border-purple-500/20', badge: 'bg-purple-950/40 text-purple-300 border-purple-500/20' },
+  purple: { text: 'text-coral-400',  iconBg: 'bg-coral-500/10 border-coral-500/20', badge: 'bg-coral-950/40 text-coral-300 border-coral-500/20' },
   orange: { text: 'text-orange-400',  iconBg: 'bg-orange-500/10 border-orange-500/20', badge: 'bg-orange-950/40 text-orange-300 border-orange-500/20' },
-  indigo: { text: 'text-indigo-400',  iconBg: 'bg-indigo-500/10 border-indigo-500/20', badge: 'bg-indigo-950/40 text-indigo-300 border-indigo-500/20' },
+  indigo: { text: 'text-coral-400',  iconBg: 'bg-coral-500/10 border-coral-500/20', badge: 'bg-coral-950/40 text-coral-300 border-coral-500/20' },
   red:    { text: 'text-rose-400',    iconBg: 'bg-rose-500/10 border-rose-500/20',    badge: 'bg-rose-950/40 text-rose-300 border-rose-500/20' },
 }
 
@@ -25,7 +25,7 @@ function CertCard({ cert }) {
   return (
     <motion.div 
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className="bg-[#12121c] rounded-2xl border border-white/10 hover:border-indigo-500/50 p-5 sm:p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(99,102,241,0.18)] flex flex-col justify-between h-full group"
+      className="bg-[#1b2745] rounded-2xl border border-white/10 hover:border-coral-500/50 p-5 sm:p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(255,90,78,0.18)] flex flex-col justify-between h-full group"
     >
       <div>
         {/* Top Header Row with Logo Badge */}
@@ -34,7 +34,7 @@ function CertCard({ cert }) {
             {initials}
           </div>
           <div>
-            <h4 className="text-sm sm:text-base font-bold text-white leading-tight mb-1 font-['Plus_Jakarta_Sans'] group-hover:text-indigo-300 transition-colors">
+            <h4 className="text-sm sm:text-base font-bold text-white leading-tight mb-1 font-['Plus_Jakarta_Sans'] group-hover:text-coral-300 transition-colors">
               {cert.title}
             </h4>
             <p className="text-xs text-gray-400 font-medium">{cert.issuer}</p>
@@ -43,11 +43,11 @@ function CertCard({ cert }) {
 
         {/* Date & Credential ID */}
         <div className="flex flex-wrap gap-2 text-[11px] text-gray-400 font-medium mb-4">
-          <span className="bg-[#181826] px-2.5 py-0.5 rounded-md border border-white/[0.06] flex items-center gap-1">
-            <i className="ri-calendar-line text-indigo-400" /> {cert.date}
+          <span className="bg-[#202d4d] px-2.5 py-0.5 rounded-md border border-white/[0.06] flex items-center gap-1">
+            <i className="ri-calendar-line text-coral-400" /> {cert.date}
           </span>
           {cert.credentialId && (
-            <span className="bg-[#181826] px-2.5 py-0.5 rounded-md border border-white/[0.06] font-mono text-[10px] text-gray-400">
+            <span className="bg-[#202d4d] px-2.5 py-0.5 rounded-md border border-white/[0.06] font-mono text-[10px] text-gray-400">
               ID: {cert.credentialId}
             </span>
           )}
@@ -62,7 +62,7 @@ function CertCard({ cert }) {
             {cert.skills.map((skill, si) => (
               <span 
                 key={si} 
-                className="text-[10px] bg-[#1a1a28] text-gray-300 px-2 py-0.5 rounded-md border border-white/[0.06] font-medium"
+                className="text-[10px] bg-[#202d4d] text-gray-300 px-2 py-0.5 rounded-md border border-white/[0.06] font-medium"
               >
                 {skill}
               </span>
@@ -77,7 +77,7 @@ function CertCard({ cert }) {
           href={cert.link} 
           target="_blank" 
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 hover:border-indigo-500 transition-all cursor-pointer font-['Plus_Jakarta_Sans']"
+          className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl text-xs font-semibold bg-coral-600/20 hover:bg-coral-600 text-coral-300 hover:text-white border border-coral-500/30 hover:border-coral-500 transition-all cursor-pointer font-['Plus_Jakarta_Sans']"
         >
           <span>Verify Credential</span>
           <i className="ri-external-link-line text-xs" />
@@ -126,7 +126,7 @@ function CertSection({ title, icon, color, items }) {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#0a0a0f] relative scroll-mt-20">
+    <section id="certifications" className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#141b2d] relative scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
@@ -134,7 +134,7 @@ export default function Certifications() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight font-['Plus_Jakarta_Sans']">
             Professional Certifications
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full mb-4" />
+          <div className="w-20 h-1 bg-gradient-to-r from-coral-500 to-coral-500 mx-auto rounded-full mb-4" />
           <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto">
             Verified industry credentials spanning Full-Stack Web, AI/ML, Cloud Infrastructure, and Embedded Systems.
           </p>

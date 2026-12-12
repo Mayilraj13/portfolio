@@ -15,7 +15,7 @@ export default function Hero() {
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-24 pb-14 sm:pt-28 sm:pb-16 overflow-hidden bg-[#0a0a0f]">
+    <section id="home" className="relative min-h-screen flex items-center justify-center pt-24 pb-14 sm:pt-28 sm:pb-16 overflow-hidden bg-[#141b2d]">
       {/* ── Background: Subtle Gradient Mesh & Dot Matrix ── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Animated Radial Ambient Glows */}
@@ -27,7 +27,7 @@ export default function Hero() {
             y: [0, -20, 0]
           }}
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-[10%] left-[15%] w-[450px] h-[450px] rounded-full bg-gradient-to-br from-indigo-600/30 to-purple-600/10 blur-[130px]" 
+          className="absolute -top-[10%] left-[15%] w-[450px] h-[450px] rounded-full bg-gradient-to-br from-coral-600/30 to-coral-600/10 blur-[130px]" 
         />
         <motion.div 
           animate={{ 
@@ -37,7 +37,7 @@ export default function Hero() {
             y: [0, 30, 0]
           }}
           transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-[40%] right-[10%] w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-indigo-500/20 to-cyan-500/10 blur-[140px]" 
+          className="absolute top-[40%] right-[10%] w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-coral-500/20 to-cyan-500/10 blur-[140px]" 
         />
 
         {/* Interactive 3D ShapeGrid Background */}
@@ -61,7 +61,7 @@ export default function Hero() {
         </div>
 
         {/* Soft bottom fade to blend with next section */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0a0a0f] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#141b2d] to-transparent" />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
@@ -78,7 +78,7 @@ export default function Hero() {
               {/* Main Headline */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 tracking-tight font-['Plus_Jakarta_Sans'] leading-[1.12]">
                 Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-white via-coral-200 to-coral-400 bg-clip-text text-transparent">
                   {personalInfo.name}
                 </span>
               </h1>
@@ -87,7 +87,7 @@ export default function Hero() {
               <p className="text-base sm:text-lg text-gray-300/90 mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
                 Co-inventor of a published Indian Patent, building{' '}
                 <span className="text-white font-semibold">scalable full-stack web applications</span> and{' '}
-                <span className="text-indigo-300 font-semibold">intelligent AI / IoT systems</span> — backed by 3 internships across Ibee Analytics, Hapus Infotech &amp; Biglearn.
+                <span className="text-coral-300 font-semibold">intelligent AI / IoT systems</span> — backed by 3 internships across Ibee Analytics, Hapus Infotech &amp; Biglearn.
               </p>
 
               {/* Tech Badges */}
@@ -106,10 +106,10 @@ export default function Hero() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8">
                 {/* Primary CTA: View Projects */}
                 <motion.button
-                  whileHover={{ scale: 1.04, boxShadow: '0 0 25px rgba(99, 102, 241, 0.5)' }}
+                  whileHover={{ scale: 1.04, boxShadow: '0 0 25px rgba(255, 90, 78, 0.5)' }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => scrollTo('projects')}
-                  className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(99,102,241,0.35)] cursor-pointer text-sm sm:text-base font-['Plus_Jakarta_Sans']"
+                  className="inline-flex items-center gap-2 bg-coral-600 hover:bg-coral-500 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(255,90,78,0.35)] cursor-pointer text-sm sm:text-base font-['Plus_Jakarta_Sans']"
                 >
                   <i className="ri-folder-open-line text-lg" />
                   <span>View Projects</span>
@@ -117,13 +117,13 @@ export default function Hero() {
 
                 {/* Secondary CTA: Download Resume */}
                 <motion.a
-                  whileHover={{ scale: 1.04, borderColor: 'rgba(99, 102, 241, 0.8)' }}
+                  whileHover={{ scale: 1.04, borderColor: 'rgba(255, 90, 78, 0.8)' }}
                   whileTap={{ scale: 0.98 }}
                   href={personalInfo.resume}
                   download="MAYILRAJ_R_Resume"
-                  className="inline-flex items-center gap-2 bg-[#12121c]/80 hover:bg-[#191928] text-gray-200 hover:text-white border border-white/10 hover:border-indigo-500/50 font-semibold px-6 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base font-['Plus_Jakarta_Sans'] cursor-pointer backdrop-blur-md"
+                  className="inline-flex items-center gap-2 bg-[#1b2745]/80 hover:bg-[#202d4d] text-gray-200 hover:text-white border border-white/10 hover:border-coral-500/50 font-semibold px-6 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base font-['Plus_Jakarta_Sans'] cursor-pointer backdrop-blur-md"
                 >
-                  <i className="ri-file-download-line text-lg text-indigo-400" />
+                  <i className="ri-file-download-line text-lg text-coral-400" />
                   <span>Download Resume</span>
                 </motion.a>
 
@@ -134,7 +134,7 @@ export default function Hero() {
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-xl bg-[#12121c] border border-white/10 flex items-center justify-center text-gray-300 hover:text-indigo-400 hover:border-indigo-500/50 transition-colors shadow-sm"
+                    className="w-11 h-11 rounded-xl bg-[#1b2745] border border-white/10 flex items-center justify-center text-gray-300 hover:text-coral-400 hover:border-coral-500/50 transition-colors shadow-sm"
                     aria-label="Send Email"
                     title={`Email: ${personalInfo.email}`}
                   >
@@ -145,7 +145,7 @@ export default function Hero() {
                     href={personalInfo.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-xl bg-[#12121c] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-indigo-500/50 transition-colors shadow-sm"
+                    className="w-11 h-11 rounded-xl bg-[#1b2745] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-coral-500/50 transition-colors shadow-sm"
                     aria-label="GitHub Profile"
                     title="GitHub"
                   >
@@ -156,7 +156,7 @@ export default function Hero() {
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-xl bg-[#12121c] border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#0077b5] hover:border-indigo-500/50 transition-colors shadow-sm"
+                    className="w-11 h-11 rounded-xl bg-[#1b2745] border border-white/10 flex items-center justify-center text-gray-300 hover:text-[#0077b5] hover:border-coral-500/50 transition-colors shadow-sm"
                     aria-label="LinkedIn Profile"
                     title="LinkedIn"
                   >
@@ -169,7 +169,7 @@ export default function Hero() {
               <div className="flex justify-center lg:justify-start">
                 <button
                   onClick={() => scrollTo('about')}
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-gray-400 hover:text-indigo-400 transition-colors font-medium group cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-gray-400 hover:text-coral-400 transition-colors font-medium group cursor-pointer"
                 >
                   <i className="ri-arrow-down-line group-hover:translate-y-1 transition-transform" />
                   <span>Scroll to explore</span>
@@ -186,11 +186,11 @@ export default function Hero() {
             >
               <div className="relative group">
                 {/* Glowing Outer Halo */}
-                <div className="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 opacity-40 blur-2xl group-hover:opacity-60 transition duration-500 animate-pulse" />
+                <div className="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-coral-600 via-coral-600 to-cyan-500 opacity-40 blur-2xl group-hover:opacity-60 transition duration-500 animate-pulse" />
                 
                 {/* Outer Ring */}
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-2xl p-1.5 bg-gradient-to-b from-indigo-500/40 via-white/10 to-transparent shadow-[0_0_50px_rgba(99,102,241,0.25)]">
-                  <div className="w-full h-full rounded-xl overflow-hidden bg-[#12121c] border-2 border-white/10">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-2xl p-1.5 bg-gradient-to-b from-coral-500/40 via-white/10 to-transparent shadow-[0_0_50px_rgba(255,90,78,0.25)]">
+                  <div className="w-full h-full rounded-xl overflow-hidden bg-[#1b2745] border-2 border-white/10">
                     <img
                       src={personalInfo.photo}
                       alt={`${personalInfo.name} — AI Full-Stack Developer`}
@@ -198,7 +198,7 @@ export default function Hero() {
                       onError={(e) => {
                         e.currentTarget.onerror = null
                         e.currentTarget.parentElement.innerHTML =
-                          '<div class="w-full h-full flex items-center justify-center bg-indigo-950/40 text-indigo-400 text-5xl font-bold font-[\'Plus_Jakarta_Sans\']">MR</div>'
+                          '<div class="w-full h-full flex items-center justify-center bg-coral-950/40 text-coral-400 text-5xl font-bold font-[\'Plus_Jakarta_Sans\']">MR</div>'
                       }}
                     />
                   </div>

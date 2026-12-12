@@ -105,7 +105,7 @@ export default function Contact() {
                     id="name"
                     value={form.name}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-white border ${errors.name ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400`}
+                    className={`w-full px-4 py-3 bg-white border ${errors.name ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-coral-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400`}
                     placeholder="Your Name"
                   />
                   {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
@@ -121,7 +121,7 @@ export default function Contact() {
                     id="email"
                     value={form.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-white border ${errors.email ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400`}
+                    className={`w-full px-4 py-3 bg-white border ${errors.email ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-coral-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400`}
                     placeholder="you@example.com"
                   />
                   {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
@@ -139,7 +139,7 @@ export default function Contact() {
                     id="company"
                     value={form.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400"
+                    className="w-full px-4 py-3 bg-white border border-neutral-200 rounded-xl focus:ring-2 focus:ring-coral-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400"
                     placeholder="Organization"
                   />
                 </div>
@@ -154,7 +154,7 @@ export default function Contact() {
                     id="subject"
                     value={form.subject}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-white border ${errors.subject ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400`}
+                    className={`w-full px-4 py-3 bg-white border ${errors.subject ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-coral-500 focus:border-transparent transition-all outline-none text-sm text-neutral-900 placeholder-neutral-400`}
                     placeholder="Opportunity / Project"
                   />
                   {errors.subject && <p className="text-xs text-rose-600 mt-1">{errors.subject}</p>}
@@ -171,7 +171,7 @@ export default function Contact() {
                   rows="4"
                   value={form.message}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 bg-white border ${errors.message ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all outline-none resize-none text-sm text-neutral-900 placeholder-neutral-400`}
+                  className={`w-full px-4 py-3 bg-white border ${errors.message ? 'border-rose-500' : 'border-neutral-200'} rounded-xl focus:ring-2 focus:ring-coral-500 focus:border-transparent transition-all outline-none resize-none text-sm text-neutral-900 placeholder-neutral-400`}
                   placeholder="Tell me about the role or project..."
                 />
                 {errors.message && <p className="text-xs text-rose-600 mt-1">{errors.message}</p>}
@@ -181,7 +181,7 @@ export default function Contact() {
                 whileHover={{ scale: 1.015 }}
                 whileTap={{ scale: 0.985 }}
                 type="submit"
-                className="w-full bg-neutral-900 hover:bg-indigo-600 text-white font-bold py-3.5 rounded-xl shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition-all flex items-center justify-center group text-sm sm:text-base cursor-pointer font-['Plus_Jakarta_Sans']"
+                className="w-full bg-neutral-900 hover:bg-coral-600 text-white font-bold py-3.5 rounded-xl shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition-all flex items-center justify-center group text-sm sm:text-base cursor-pointer font-['Plus_Jakarta_Sans']"
               >
                 <span>Send Message</span>
                 <i className="ri-send-plane-fill ml-2 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
@@ -214,14 +214,14 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
             >
-              <i className="ri-mail-line text-indigo-600" />
+              <i className="ri-mail-line text-coral-600" />
               <span>{personalInfo.email}</span>
             </a>
             <a
               href={`tel:${personalInfo.phone}`}
               className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
             >
-              <i className="ri-phone-line text-indigo-600" />
+              <i className="ri-phone-line text-coral-600" />
               <span>{personalInfo.phone}</span>
             </a>
             <a
@@ -230,7 +230,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
             >
-              <i className="ri-linkedin-fill text-indigo-600" />
+              <i className="ri-linkedin-fill text-coral-600" />
               <span>LinkedIn</span>
             </a>
             <a
@@ -239,13 +239,13 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
             >
-              <i className="ri-github-fill text-indigo-600" />
+              <i className="ri-github-fill text-coral-600" />
               <span>GitHub</span>
             </a>
             <a
               href={personalInfo.resume}
               download
-              className="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-700 font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 text-coral-600 hover:text-coral-700 font-medium transition-colors"
             >
               <i className="ri-download-2-line" />
               <span>Resume</span>

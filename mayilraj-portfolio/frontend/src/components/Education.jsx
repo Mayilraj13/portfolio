@@ -4,9 +4,9 @@ import { education } from '../data/portfolioData'
 
 const colorMap = {
   blue: {
-    badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
-    ring: 'text-indigo-400',
-    node: 'border-indigo-500 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.4)]',
+    badge: 'bg-coral-500/15 text-coral-300 border-coral-500/30',
+    ring: 'text-coral-400',
+    node: 'border-coral-500 text-coral-400 shadow-[0_0_15px_rgba(255,90,78,0.4)]',
   },
   green: {
     badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
@@ -28,7 +28,7 @@ export default function Education() {
   }
 
   return (
-    <section id="education" className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#0a0a0f] relative scroll-mt-20">
+    <section id="education" className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#141b2d] relative scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
 
         {/* Section Header */}
@@ -36,14 +36,14 @@ export default function Education() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight font-['Plus_Jakarta_Sans']">
             Education
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto rounded-full mb-4" />
+          <div className="w-20 h-1 bg-gradient-to-r from-coral-500 to-coral-500 mx-auto rounded-full mb-4" />
           <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto">
             Formal engineering foundations, specialized coursework, and distinction awards.
           </p>
         </div>
 
         {/* Timeline Container */}
-        <div className="relative max-w-4xl mx-auto pl-6 sm:pl-10 border-l-2 border-indigo-500/20 ml-3 sm:ml-auto">
+        <div className="relative max-w-4xl mx-auto pl-6 sm:pl-10 border-l-2 border-coral-500/20 ml-3 sm:ml-auto">
           {education.map((edu, i) => {
             const c = colorMap[edu.color] || colorMap.blue
             const isExpanded = expandedIndex === i
@@ -52,7 +52,7 @@ export default function Education() {
             return (
               <div key={i} className="relative mb-12 sm:mb-16 last:mb-0">
                 {/* Timeline Node */}
-                <div className={`absolute -left-[35px] sm:-left-[51px] top-1.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#12121c] border-2 ${c.node} flex items-center justify-center`}>
+                <div className={`absolute -left-[35px] sm:-left-[51px] top-1.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#1b2745] border-2 ${c.node} flex items-center justify-center`}>
                   <i className={`ri-${edu.icon} text-sm sm:text-base`}></i>
                 </div>
 
@@ -60,9 +60,9 @@ export default function Education() {
                 <motion.div 
                   whileHover={{ y: -2 }}
                   onClick={() => toggleExpand(i)}
-                  className={`bg-[#12121c] rounded-2xl border ${
-                    isBTech ? 'border-indigo-500/40 shadow-[0_8px_30px_rgba(99,102,241,0.15)]' : 'border-white/10'
-                  } hover:border-indigo-500/60 p-5 sm:p-8 transition-all duration-300 hover:shadow-[0_12px_40px_rgba(99,102,241,0.18)] cursor-pointer`}
+                  className={`bg-[#1b2745] rounded-2xl border ${
+                    isBTech ? 'border-coral-500/40 shadow-[0_8px_30px_rgba(255,90,78,0.15)]' : 'border-white/10'
+                  } hover:border-coral-500/60 p-5 sm:p-8 transition-all duration-300 hover:shadow-[0_12px_40px_rgba(255,90,78,0.18)] cursor-pointer`}
                 >
                   {/* Header Row */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
@@ -70,7 +70,7 @@ export default function Education() {
                       <h3 className="text-lg sm:text-2xl font-bold text-white leading-tight font-['Plus_Jakarta_Sans']">
                         {edu.degree}
                       </h3>
-                      <h4 className="text-sm sm:text-base font-semibold text-indigo-300 mt-1">
+                      <h4 className="text-sm sm:text-base font-semibold text-coral-300 mt-1">
                         {edu.specialization}
                       </h4>
                       <p className="text-xs sm:text-sm text-gray-300 mt-2 font-medium">
@@ -83,8 +83,8 @@ export default function Education() {
 
                     {/* CGPA Badge & Progress Ring / Tag */}
                     <div className="flex sm:flex-col items-start sm:items-end gap-2.5 flex-shrink-0">
-                      <span className="text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-medium bg-[#191928] text-gray-300 border border-white/[0.06] flex items-center gap-1.5 font-['Plus_Jakarta_Sans']">
-                        <i className="ri-calendar-line text-indigo-400"></i> {edu.period}
+                      <span className="text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-medium bg-[#202d4d] text-gray-300 border border-white/[0.06] flex items-center gap-1.5 font-['Plus_Jakarta_Sans']">
+                        <i className="ri-calendar-line text-coral-400"></i> {edu.period}
                       </span>
                       
                       {/* Styled CGPA Score Badge */}
@@ -107,14 +107,14 @@ export default function Education() {
                       >
                         {/* Coursework Skill Badges */}
                         <div>
-                          <h5 className="text-[11px] uppercase tracking-wider font-bold text-indigo-400 mb-2.5 font-['Plus_Jakarta_Sans']">
+                          <h5 className="text-[11px] uppercase tracking-wider font-bold text-coral-400 mb-2.5 font-['Plus_Jakarta_Sans']">
                             Relevant Coursework
                           </h5>
                           <div className="flex flex-wrap gap-1.5 sm:gap-2">
                             {edu.coursework.map((course, ci) => (
                               <span 
                                 key={ci} 
-                                className="bg-[#181826] text-gray-300 border border-white/[0.06] px-2.5 py-1 rounded-lg text-xs font-medium"
+                                className="bg-[#202d4d] text-gray-300 border border-white/[0.06] px-2.5 py-1 rounded-lg text-xs font-medium"
                               >
                                 {course}
                               </span>
@@ -139,17 +139,17 @@ export default function Education() {
 
                         {/* Project Box */}
                         {edu.project && (
-                          <div className="mt-5 p-4 rounded-xl bg-[#181826] border border-white/[0.08]">
+                          <div className="mt-5 p-4 rounded-xl bg-[#202d4d] border border-white/[0.08]">
                             <div className="flex items-center justify-between gap-2 mb-1.5">
                               <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-bold text-gray-400 font-['Plus_Jakarta_Sans']">
-                                <i className="ri-folder-line text-indigo-400"></i> Major Academic Project
+                                <i className="ri-folder-line text-coral-400"></i> Major Academic Project
                               </span>
                               {edu.project.github && (
                                 <a
                                   href={edu.project.github}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300"
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-coral-400 hover:text-coral-300"
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   <i className="ri-github-fill text-sm"></i> GitHub
@@ -171,7 +171,7 @@ export default function Education() {
                   {/* Toggle Button */}
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleExpand(i); }}
-                    className="w-full text-center mt-4 text-xs sm:text-sm text-indigo-400 hover:text-indigo-300 font-semibold flex items-center justify-center gap-1 cursor-pointer pt-3 border-t border-white/[0.04] font-['Plus_Jakarta_Sans']"
+                    className="w-full text-center mt-4 text-xs sm:text-sm text-coral-400 hover:text-coral-300 font-semibold flex items-center justify-center gap-1 cursor-pointer pt-3 border-t border-white/[0.04] font-['Plus_Jakarta_Sans']"
                   >
                     <span>{isExpanded ? 'Collapse Details' : 'View Coursework & Highlights'}</span>
                     <i className={`ri-arrow-${isExpanded ? 'up' : 'down'}-s-line text-base`}></i>

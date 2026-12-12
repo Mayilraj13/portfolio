@@ -60,7 +60,7 @@ export default function Navbar() {
     <>
       <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/[0.06] py-3 shadow-[0_8px_30px_rgba(0,0,0,0.6)]' 
+          ? 'bg-[#141b2d]/80 backdrop-blur-xl border-b border-white/[0.06] py-3 shadow-[0_8px_30px_rgba(0,0,0,0.6)]' 
           : 'bg-transparent py-4 sm:py-5'
       }`}>
         <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
@@ -71,7 +71,7 @@ export default function Navbar() {
             className="flex items-center gap-3 focus:outline-none group cursor-pointer"
             aria-label="Mayilraj R - Home"
           >
-            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black border border-white/20 group-hover:border-indigo-500/60 transition-all duration-300 overflow-hidden shadow-[0_0_15px_rgba(0,0,0,0.6)] group-hover:shadow-[0_0_20px_rgba(99,102,241,0.35)] p-0.5 flex items-center justify-center">
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black border border-white/20 group-hover:border-coral-500/60 transition-all duration-300 overflow-hidden shadow-[0_0_15px_rgba(0,0,0,0.6)] group-hover:shadow-[0_0_20px_rgba(255,90,78,0.35)] p-0.5 flex items-center justify-center">
               <img 
                 src="/mr-logo.png" 
                 alt="Mayilraj R Logo" 
@@ -84,7 +84,7 @@ export default function Navbar() {
           </button>
 
           {/* Frosted Glass Floating Navbar (Desktop & Tablet) */}
-          <nav className="hidden md:flex items-center p-1.5 rounded-full bg-[#12121c]/75 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <nav className="hidden md:flex items-center p-1.5 rounded-full bg-[#1b2745]/75 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
             <div className="flex items-center gap-1 relative">
               {navItems.map((item) => {
                 const isActive = item.id.toLowerCase() === activeSection.toLowerCase()
@@ -101,7 +101,7 @@ export default function Navbar() {
                     {isActive && (
                       <motion.div
                         layoutId="activeNavPill"
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500/20 via-indigo-500/30 to-purple-500/20 border border-indigo-500/50 shadow-[0_0_12px_rgba(99,102,241,0.35)]"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-coral-500/20 via-coral-500/30 to-coral-500/20 border border-coral-500/50 shadow-[0_0_12px_rgba(255,90,78,0.35)]"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       />
                     )}
@@ -118,7 +118,7 @@ export default function Navbar() {
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-indigo-600/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600/25 hover:border-indigo-500/60 hover:text-white transition-all shadow-[0_0_15px_rgba(99,102,241,0.15)]"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full bg-coral-600/15 text-coral-300 border border-coral-500/30 hover:bg-coral-600/25 hover:border-coral-500/60 hover:text-white transition-all shadow-[0_0_15px_rgba(255,90,78,0.15)]"
             >
               <i className="ri-mail-send-line text-sm"></i>
               <span>Let's Talk</span>
@@ -126,7 +126,7 @@ export default function Navbar() {
 
             <button 
               onClick={() => setMenuOpen(!menuOpen)} 
-              className="md:hidden w-10 h-10 rounded-xl bg-[#141422] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-indigo-500/50 transition-colors" 
+              className="md:hidden w-10 h-10 rounded-xl bg-[#1b2745] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:border-coral-500/50 transition-colors" 
               aria-label="Toggle menu"
             >
               <i className={`ri-${menuOpen ? 'close-line' : 'menu-4-line'} text-xl`}></i>
@@ -155,12 +155,12 @@ export default function Navbar() {
                     onClick={(e) => handleSectionClick(e, item.id)}
                     className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                       isActive 
-                        ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-semibold' 
+                        ? 'bg-coral-500/15 text-coral-300 border border-coral-500/30 font-semibold' 
                         : 'text-gray-300 hover:bg-white/[0.04] hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isActive && <i className="ri-arrow-right-s-line text-indigo-400"></i>}
+                    {isActive && <i className="ri-arrow-right-s-line text-coral-400"></i>}
                   </button>
                 )
               })}
@@ -172,7 +172,7 @@ export default function Navbar() {
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 underline"
+                className="text-xs font-semibold text-coral-400 hover:text-coral-300 underline"
               >
                 {personalInfo.email}
               </a>
